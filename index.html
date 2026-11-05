@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sosna Pracownia Ruchu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sosna – fizjoterapia i pilates kliniczny w Gdyni Orłowie. Konsultacje, terapia manualna, pilates w małych grupach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..600;1,6..72,200..600&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<style>
+/* Układ: trzy "światy" powierzchni jak w DESIGN.md — mglisty papier (redakcyjny),
+   pasy w kolorach sosny / wrzosu (rytm przewijania), ciemna toń (opinie + stopka).
+   Jeden bursztynowy przycisk na widok zastępuje niebieski "action blue". */
+:root {
+  /* Powierzchnie */
+  --canvas: #e9eeeb;          /* mgła nad zatoką – zamiast kremowego papieru */
+  --surface: #f7f9f8;
+  --surface-grey: #dce4e0;
+  --silver: #b4c0bc;
+  --hairline: #cdd7d3;
+  /* Tekst */
+  --ink: #15201e;
+  --stone: #33413e;           /* granit – neutralny kolor marki */
+  --on-stone: #f7f9f8;
+  --ash: #55625e;
+  --mute: #87938f;
+  /* Akcja – bursztyn bałtycki, tylko główne CTA */
+  --action: #e9a23b;
+  --action-hover: #f2b75f;
+  --on-action: #1c1709;
+  /* Rampa sosny */
+  --forest: #1c3832;
+  --pine: #2d5a4f;
+  --pine-mid: #4f7f71;
+  --pine-soft: #93b5a9;
+  --pine-pale: #c8dad2;
+  /* Rampa wrzosu */
+  --heather-deep: #3b2a44;
+  --heather: #6c5278;
+  --heather-soft: #9d84a9;
+  --heather-pale: #d9cde0;
+  /* Rampa wydmy */
+  --dune-deep: #6e5733;
+  --dune: #b39a6b;
+  --dune-soft: #d6c39b;
+  --dune-pale: #ebe1ca;
+  /* Ciemne pasy */
+  --band-ink: #0e1615;
+  --band-ink-soft: #132020;
+  --on-dark: #f2f5f4;
+  --on-dark-mute: #9fb0ab;
+  --band-pine: #1c3832;
+  --band-heather: #3b2a44;
+  --on-band: #eef3f1;
+  --on-band-mute: #b7c8c2;
+  /* Odwrócona polaryzacja (wyróżniony pakiet) */
+  --invert-bg: #15201e;
+  --invert-fg: #f2f5f4;
+  --invert-mute: #a7b5b1;
+  /* Pola formularza */
+  --field-bg: #33413e;
+  --field-fg: #f7f9f8;
+  --field-ph: #b4c0bc;
+  --error: #b3261e;
+  /* Ilustracja klifu */
+  --il-sky: #dfe8e4;
+  --il-sun: #ebe1ca;
+  --il-sea: #8fb1a7;
+  --il-sea-line: #b9d0c8;
+  --il-far: #6f978b;
+  --il-cliff: #c8b083;
+  --il-cliff-shade: #a98f61;
+  --il-sand: #e3d6b8;
+  --il-trunk: #9a5b38;
+  --il-crown: #1c3832;
+  --il-crown-2: #2d5a4f;
+  --il-grass: #4f7f71;
+
+  --shadow-1: 0 1px 2px rgb(14 22 21 / .05), 0 6px 18px rgb(14 22 21 / .06);
+  --shadow-2: 0 2px 6px rgb(14 22 21 / .06), 0 18px 40px rgb(14 22 21 / .09);
+
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --r-xs: 4px; --r-sm: 8px; --r-md: 12px; --r-lg: 24px; --r-xl: 40px; --r-full: 9999px;
+  --s-xxs: 4px; --s-xs: 8px; --s-sm: 12px; --s-md: 16px; --s-lg: 24px; --s-xl: 32px;
+  --section: clamp(72px, 11vw, 152px);
+  --max: 1240px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0f1716; --surface: #162120; --surface-grey: #1b2826; --silver: #3a4a47; --hairline: #24322f;
+    --ink: #e7eeeb; --stone: #c6d3cf; --on-stone: #0f1716; --ash: #9eaeaa; --mute: #73837f;
+    --forest: #a9c7bc; --pine: #8fb5a8; --pine-mid: #6d978a; --pine-soft: #3f6359; --pine-pale: #1d302c;
+    --heather-deep: #d6c9dc; --heather: #b39fbe; --heather-soft: #6c5278; --heather-pale: #2b2131;
+    --dune-deep: #dccaa2; --dune: #b39a6b; --dune-soft: #5e4f35; --dune-pale: #2a251b;
+    --band-ink: #070c0b; --band-ink-soft: #0a1110; --band-pine: #15302a; --band-heather: #2a1f31;
+    --invert-bg: #e7eeeb; --invert-fg: #15201e; --invert-mute: #4c5956;
+    --field-bg: #22302e; --field-fg: #e7eeeb; --field-ph: #7f8f8b; --error: #ff8a7a;
+    --il-sky: #142120; --il-sun: #2b3a37; --il-sea: #1d3a34; --il-sea-line: #2a4d45; --il-far: #18302b;
+    --il-cliff: #4d4130; --il-cliff-shade: #3b3226; --il-sand: #2b281f; --il-trunk: #6a4430;
+    --il-crown: #0b1a17; --il-crown-2: #12302a; --il-grass: #1f3f37;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 6px 18px rgb(0 0 0 / .25);
+    --shadow-2: 0 2px 6px rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #0f1716; --surface: #162120; --surface-grey: #1b2826; --silver: #3a4a47; --hairline: #24322f;
+  --ink: #e7eeeb; --stone: #c6d3cf; --on-stone: #0f1716; --ash: #9eaeaa; --mute: #73837f;
+  --forest: #a9c7bc; --pine: #8fb5a8; --pine-mid: #6d978a; --pine-soft: #3f6359; --pine-pale: #1d302c;
+  --heather-deep: #d6c9dc; --heather: #b39fbe; --heather-soft: #6c5278; --heather-pale: #2b2131;
+  --dune-deep: #dccaa2; --dune: #b39a6b; --dune-soft: #5e4f35; --dune-pale: #2a251b;
+  --band-ink: #070c0b; --band-ink-soft: #0a1110; --band-pine: #15302a; --band-heather: #2a1f31;
+  --invert-bg: #e7eeeb; --invert-fg: #15201e; --invert-mute: #4c5956;
+  --field-bg: #22302e; --field-fg: #e7eeeb; --field-ph: #7f8f8b; --error: #ff8a7a;
+  --il-sky: #142120; --il-sun: #2b3a37; --il-sea: #1d3a34; --il-sea-line: #2a4d45; --il-far: #18302b;
+  --il-cliff: #4d4130; --il-cliff-shade: #3b3226; --il-sand: #2b281f; --il-trunk: #6a4430;
+  --il-crown: #0b1a17; --il-crown-2: #12302a; --il-grass: #1f3f37;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .3), 0 6px 18px rgb(0 0 0 / .25);
+  --shadow-2: 0 2px 6px rgb(0 0 0 / .35), 0 18px 40px rgb(0 0 0 / .35);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--canvas);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--stone); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--pine-mid); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; font-weight: 300; }
+p { margin: 0; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + 64px);
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 768px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+/* Typografia */
+.display { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 8.4vw, 6.875rem); line-height: 1.02; letter-spacing: -0.01em; font-optical-sizing: auto; }
+.h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.08; }
+.h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 3.6vw, 2.5rem); line-height: 1.15; }
+.title { font-family: var(--sans); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; }
+.lead { font-family: var(--serif); font-weight: 300; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.35; color: var(--stone); }
+.body-lg { font-size: 20px; }
+.body-sm { font-size: 16px; }
+.ui { font-size: 14px; line-height: 1.4; }
+.caption { font-size: 13px; line-height: 1.4; color: var(--ash); }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; line-height: 1.2; }
+em.serif-i { font-style: italic; font-weight: 300; }
+.measure { max-width: 62ch; }
+
+/* Przyciski */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 26px; border-radius: var(--r-full);
+  font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: background-color .25s cubic-bezier(.22,1,.36,1), transform .25s cubic-bezier(.22,1,.36,1), color .25s;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--action); color: var(--on-action); }
+.btn-primary:hover { background: var(--action-hover); color: var(--on-action); }
+.btn-secondary { background: var(--stone); color: var(--on-stone); }
+.btn-secondary:hover { background: var(--ink); color: var(--canvas); }
+.btn-outline-stone { background: transparent; color: var(--stone); border-color: var(--stone); }
+.btn-outline-stone:hover { background: var(--stone); color: var(--on-stone); }
+.btn-on-dark { background: var(--on-dark); color: var(--band-ink); }
+.btn-on-dark:hover { background: var(--pine-pale); color: var(--band-ink); }
+.btn-sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: var(--r-full); display: inline-grid; place-items: center;
+  background: var(--surface); color: var(--stone); border: 1px solid var(--hairline); cursor: pointer;
+  transition: transform .25s cubic-bezier(.22,1,.36,1), background-color .25s;
+}
+.icon-btn:hover { transform: scale(1.06); }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn.on-dark { background: transparent; color: var(--on-dark); border-color: rgb(242 245 244 / .4); }
+.icon-btn.on-dark:hover { background: rgb(242 245 244 / .1); }
+
+/* Pasek ogłoszeń + nawigacja */
+.announce { background: var(--canvas); color: var(--ink); text-align: center; padding-block: 10px; border-bottom: 1px solid var(--hairline); }
+.announce .eyebrow { font-weight: 700; }
+.announce a { color: inherit; }
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color .3s; border-bottom: 1px solid transparent;
+}
+.nav.scrolled { border-bottom-color: var(--hairline); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--stone); text-decoration: none; font-family: var(--sans); font-weight: 700; letter-spacing: .32em; font-size: 15px; }
+.wordmark svg { width: 22px; height: 22px; }
+.nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { color: var(--stone); text-decoration: none; font-size: 14px; }
+.nav-links a:hover { color: var(--ink); text-decoration: underline; }
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.menu-toggle { display: none; }
+.mobile-menu { display: none; }
+@media (max-width: 899px) {
+  .nav-links, .nav-cta .btn { display: none; }
+  .menu-toggle { display: inline-grid; }
+  .mobile-menu { border-top: 1px solid var(--hairline); padding-block: 12px 20px; }
+  .mobile-menu:not([hidden]) { display: block; }
+  .mobile-menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
+  .mobile-menu a { display: block; padding-block: 12px; font-size: 20px; font-family: var(--serif); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  .mobile-menu .btn { margin-top: 16px; width: 100%; }
+}
+
+/* Hero */
+.hero { padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px); }
+.hero-grid { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: end; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.55fr 1fr; gap: 64px; } }
+.hero .eyebrow { color: var(--stone); margin-bottom: 24px; display: flex; gap: 10px; align-items: center; }
+.hero .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.hero-side { display: grid; gap: 28px; min-width: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 520px) { .hero-actions .btn { flex: 1 1 100%; } }
+.hero-art { position: relative; width: 100%; aspect-ratio: 1440 / 520; min-height: 260px; overflow: hidden; background: var(--il-sky); }
+.hero-art svg { width: 100%; height: 100%; }
+.hero-art .tag {
+  position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 18px;
+  background: var(--surface); color: var(--ink); border-radius: var(--r-full); padding: 8px 14px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; box-shadow: var(--shadow-1);
+}
+@media (min-width: 768px) { .hero-art .tag { left: max(32px, env(safe-area-inset-left, 0px)); bottom: 28px; } }
+.sea-line { animation: drift 14s ease-in-out infinite alternate; }
+.sea-line:nth-of-type(2n) { animation-duration: 18s; animation-delay: -4s; }
+.sea-line:nth-of-type(3n) { animation-duration: 22s; animation-delay: -9s; }
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+.il-sky { fill: var(--il-sky); } .il-sun { fill: var(--il-sun); } .il-sea { fill: var(--il-sea); }
+.il-sea-line { fill: var(--il-sea-line); } .il-far { fill: var(--il-far); } .il-cliff { fill: var(--il-cliff); }
+.il-cliff-shade { fill: var(--il-cliff-shade); } .il-sand { fill: var(--il-sand); }
+.il-trunk { stroke: var(--il-trunk); fill: none; stroke-linecap: round; }
+.il-crown { fill: var(--il-crown); } .il-crown-2 { fill: var(--il-crown-2); }
+.il-grass { stroke: var(--il-grass); fill: none; stroke-linecap: round; stroke-width: 2.5; }
+
+/* Odznaki z liczbami */
+.stats { padding-block: clamp(56px, 8vw, 104px); }
+.stats-grid { display: grid; gap: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; text-align: center; }
+@media (max-width: 680px) { .stats-grid { grid-template-columns: 1fr; } }
+.stat { display: grid; justify-items: center; gap: 16px; }
+.stat-badge {
+  width: clamp(132px, 15vw, 172px); aspect-ratio: 1; border-radius: var(--r-full);
+  border: 1px solid var(--silver); display: grid; place-items: center; background: var(--canvas);
+  color: var(--stone); font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1; font-variant-numeric: tabular-nums;
+}
+.stat-badge small { display: block; font-size: 13px; color: var(--ash); margin-top: 6px; letter-spacing: .02em; }
+.stat p { max-width: 24ch; color: var(--stone); font-size: 16px; }
+
+/* Sekcje */
+.section { padding-block: var(--section); }
+.section-head { display: grid; gap: 20px; margin-bottom: clamp(36px, 5vw, 64px); }
+.section-head .eyebrow { color: var(--ink); }
+.split-head { display: grid; gap: 20px; grid-template-columns: 1fr; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+@media (min-width: 900px) { .split-head { grid-template-columns: 1.2fr 1fr; gap: 64px; } }
+
+/* Zakładki (pill-tab) */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.pill-tab {
+  font: inherit; font-size: 14px; color: var(--stone); background: transparent; cursor: pointer;
+  border: 2px solid transparent; border-radius: var(--r-full); padding: 10px 18px; min-height: 44px;
+  transition: border-color .25s, background-color .25s;
+}
+.pill-tab:hover { background: var(--surface-grey); }
+.pill-tab[aria-selected="true"] { border-color: var(--silver); background: var(--surface); color: var(--ink); }
+.tab-panel { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .tab-panel { grid-template-columns: 1.2fr 1fr; } }
+.feature-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: clamp(24px, 3vw, 40px); min-width: 0; }
+.feature-card .title { margin-bottom: 16px; }
+.feature-card p + p { margin-top: 12px; }
+.facts { display: grid; gap: 0; margin: 0; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--hairline); }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { color: var(--ash); font-size: 16px; }
+.facts dd { margin: 0; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
+.panel-tone { background: var(--pine-pale); border-color: transparent; }
+
+/* Pas sosny – jak pracujemy */
+.band { background: var(--band-pine); color: var(--on-band); }
+.band .eyebrow { color: var(--on-band-mute); }
+.band .lead { color: var(--on-band-mute); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgb(238 243 241 / .22); }
+@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+.steps li { padding: 28px 24px 32px 0; display: grid; gap: 12px; align-content: start; border-bottom: 1px solid rgb(238 243 241 / .22); }
+@media (min-width: 601px) { .steps li { padding-right: 28px; } }
+.step-n { font-family: var(--serif); font-style: italic; font-size: 40px; font-weight: 300; line-height: 1; color: var(--on-band-mute); }
+.steps h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; }
+.steps p { color: var(--on-band-mute); font-size: 16px; }
+
+.nrs { margin-top: clamp(48px, 6vw, 80px); display: grid; gap: 24px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 900px) { .nrs { grid-template-columns: 1fr 1.4fr; gap: 64px; } }
+.nrs-card { background: rgb(238 243 241 / .07); border: 1px solid rgb(238 243 241 / .16); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 32px); min-width: 0; }
+.nrs-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.nrs-scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px; }
+.nrs-cell { aspect-ratio: 1 / 1.25; border-radius: var(--r-sm); display: grid; place-items: end center; padding-bottom: 6px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--band-pine); position: relative; }
+.nrs-cell.mark-before { outline: 2px solid var(--on-band); outline-offset: 2px; }
+.nrs-cell.mark-after { outline: 2px dashed var(--on-band); outline-offset: 2px; }
+.nrs-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--on-band-mute); }
+.nrs-legend span { display: inline-flex; gap: 8px; align-items: center; }
+.nrs-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.nrs-legend .lb { border: 2px solid var(--on-band); }
+.nrs-legend .la { border: 2px dashed var(--on-band); }
+
+/* Grafik pilatesu */
+.showcase { background: var(--surface-grey); border-radius: var(--r-xl); padding: clamp(24px, 4vw, 56px); display: grid; gap: 40px; grid-template-columns: 1fr; position: relative; overflow: hidden; }
+@media (min-width: 1024px) { .showcase { grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: start; } }
+.showcase::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -160px; top: -200px; background: radial-gradient(closest-side, var(--surface), transparent); opacity: .7; pointer-events: none; }
+.showcase > * { position: relative; min-width: 0; }
+.showcase .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chip { font-size: 13px; padding: 6px 12px; border-radius: var(--r-full); background: var(--surface); color: var(--stone); border: 1px solid var(--hairline); }
+.table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--hairline); box-shadow: var(--shadow-1); }
+table { width: 100%; border-collapse: collapse; min-width: 520px; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--hairline); vertical-align: middle; }
+th { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ash); background: var(--surface); }
+td { font-size: 16px; font-variant-numeric: tabular-nums; }
+td:last-child { white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.seats { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 8px; }
+.seats i { width: 8px; height: 8px; border-radius: 50%; background: var(--pine-mid); display: block; }
+.seats i.free { background: transparent; border: 1px solid var(--pine-mid); }
+.full { color: var(--ash); }
+
+/* Zespół */
+.people { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .people { grid-template-columns: 1fr; } }
+.person { display: grid; gap: 16px; align-content: start; }
+.portrait { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; }
+.portrait .mono { font-family: var(--serif); font-style: italic; font-weight: 200; font-size: clamp(5rem, 10vw, 7.5rem); line-height: 1; }
+.portrait svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait .icon-btn { position: absolute; right: 16px; bottom: 16px; }
+.portrait .icon-btn svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.portrait .icon-btn[aria-expanded="true"] svg { transform: rotate(45deg); }
+.p-pine { background: var(--pine-pale); color: var(--pine); }
+.p-heather { background: var(--heather-pale); color: var(--heather); }
+.p-dune { background: var(--dune-pale); color: var(--dune-deep); }
+.person h3 { font-family: var(--sans); font-size: 20px; font-weight: 600; }
+.person .role { color: var(--ash); font-size: 14px; margin-top: 2px; }
+.person .bio { font-size: 16px; color: var(--stone); border-top: 1px solid var(--hairline); padding-top: 14px; }
+
+/* Ciemny pas – opinie */
+.ink-band { background: var(--band-ink); color: var(--on-dark); }
+.ink-band .eyebrow { color: var(--on-dark-mute); }
+.ink-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.carousel-ctrl { display: flex; gap: 10px; }
+.reviews { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, calc((100% - 72px) / 4)); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+.reviews::-webkit-scrollbar { display: none; }
+@media (max-width: 1023px) { .reviews { grid-auto-columns: minmax(280px, calc((100% - 24px) / 2)); } }
+@media (max-width: 640px) { .reviews { grid-auto-columns: 86%; } }
+.review { scroll-snap-align: start; background: var(--canvas); color: var(--ink); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 24px; align-content: space-between; box-shadow: var(--shadow-1); min-height: 300px; }
+.review blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 22px; line-height: 1.3; }
+.review footer { display: grid; gap: 2px; font-size: 14px; }
+.review footer span { color: var(--ash); }
+
+/* Cennik */
+.tiers { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 1023px) { .tiers { grid-template-columns: 1fr; max-width: 560px; } }
+.tier { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: clamp(24px, 3vw, 36px); display: grid; gap: 20px; grid-template-rows: auto auto 1fr auto; }
+.tier .eyebrow { color: var(--ash); }
+.price { font-family: var(--serif); font-weight: 300; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--sans); font-size: 16px; color: var(--ash); margin-left: 6px; }
+.tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 16px; }
+.tier li { display: flex; gap: 10px; }
+.tier li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--pine-mid); }
+.tier .btn { width: 100%; }
+.tier.featured { background: var(--invert-bg); color: var(--invert-fg); border-color: transparent; box-shadow: var(--shadow-2); }
+.tier.featured .eyebrow, .tier.featured .price small { color: var(--invert-mute); }
+.tier.featured li svg { color: var(--action); }
+.tier.featured .btn-outline-stone { color: var(--invert-fg); border-color: var(--invert-fg); }
+.tier.featured .btn-outline-stone:hover { background: var(--invert-fg); color: var(--invert-bg); }
+.badge { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border-radius: var(--r-full); background: var(--pine-pale); color: var(--pine); }
+.tier.featured .badge { background: rgb(233 162 59 / .18); color: var(--action); }
+.pricing-note { margin-top: 28px; color: var(--ash); font-size: 14px; display: flex; gap: 8px 28px; flex-wrap: wrap; }
+
+/* FAQ */
+.faq-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+.faq { border-top: 1px solid var(--hairline); }
+.faq details { border-bottom: 1px solid var(--hairline); }
+.faq summary { list-style: none; cursor: pointer; padding-block: 22px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 20px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .pm { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--silver); display: grid; place-items: center; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.faq summary .pm svg { width: 14px; height: 14px; }
+.faq details[open] summary .pm { transform: rotate(45deg); }
+.faq details p { padding-bottom: 24px; color: var(--stone); font-size: 16px; max-width: 62ch; }
+
+/* Zapis – pas wrzosu */
+.book { background: var(--band-heather); color: var(--on-band); }
+.book-grid { display: grid; gap: 40px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1024px) { .book-grid { grid-template-columns: 1fr 1fr; gap: 80px; } }
+.book .eyebrow { color: var(--on-band-mute); }
+.book .lead { color: var(--on-band-mute); }
+.contact-lines { display: grid; gap: 14px; margin-top: 36px; font-size: 16px; }
+.contact-lines div { display: flex; gap: 14px; align-items: baseline; }
+.contact-lines dt { width: 92px; flex: none; color: var(--on-band-mute); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.contact-lines dd { margin: 0; }
+.form-card { background: var(--canvas); color: var(--ink); border-radius: var(--r-lg); padding: clamp(24px, 3.5vw, 40px); box-shadow: var(--shadow-2); display: grid; gap: 18px; min-width: 0; }
+.field { display: grid; gap: 8px; }
+.field label, .field legend { font-size: 14px; color: var(--stone); }
+.row-2 { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+.input {
+  font: inherit; font-size: 16px; width: 100%; min-height: 48px; padding: 10px 18px;
+  background: var(--field-bg); color: var(--field-fg); border: 1px solid transparent; border-radius: var(--r-md);
+  transition: background-color .2s, border-color .2s;
+}
+.input::placeholder { color: var(--field-ph); }
+.input:focus { outline: none; background: var(--surface); color: var(--ink); border-color: var(--stone); }
+.input.invalid { border-color: var(--error); background: var(--surface); color: var(--ink); }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.slot input { position: absolute; opacity: 0; pointer-events: none; }
+.slot span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--r-full); border: 1px solid var(--silver); font-size: 14px; color: var(--stone); cursor: pointer; transition: background-color .2s, border-color .2s; }
+.slot input:checked + span { background: var(--stone); color: var(--on-stone); border-color: var(--stone); }
+.slot input:focus-visible + span { outline: 2px solid var(--pine-mid); outline-offset: 2px; }
+.err { color: var(--error); font-size: 13px; }
+.form-done { display: grid; gap: 12px; text-align: left; }
+.form-done .h2 { font-size: 32px; }
+.consent { font-size: 13px; color: var(--ash); }
+
+/* Stopka */
+.footer { background: var(--band-ink-soft); color: var(--on-dark); padding-block: 72px 40px; }
+.footer-top { display: grid; gap: 48px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .footer-top { grid-template-columns: 1.3fr 2fr; } }
+.footer .wordmark { color: var(--on-dark); }
+.footer p { color: var(--on-dark-mute); font-size: 16px; }
+.newsletter { display: flex; gap: 8px; margin-top: 24px; max-width: 420px; }
+.newsletter .input { background: #2a3533; color: var(--on-dark); }
+.newsletter .input:focus { background: var(--on-dark); color: #15201e; }
+.newsletter .input::placeholder { color: #8fa09b; }
+.footer-cols { display: grid; gap: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
+.footer-cols h4 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--on-dark-mute); margin-bottom: 16px; }
+.footer-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 16px; }
+.footer a { color: var(--on-dark); text-decoration: none; }
+.footer a:hover { text-decoration: underline; color: var(--on-dark); }
+.footer-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgb(242 245 244 / .14); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 13px; color: var(--on-dark-mute); }
+.newsletter-msg { font-size: 13px; color: var(--on-dark-mute); margin-top: 10px; min-height: 1.4em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap"><p class="eyebrow">Nowa grupa pilatesu dla kręgosłupa od 2 grudnia · <a href="#grafik">zobacz grafik</a></p></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="Sosna – strona główna">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><ellipse cx="12" cy="6.5" rx="7" ry="3.6" fill="currentColor"/><ellipse cx="8" cy="10.5" rx="3.6" ry="1.8" fill="currentColor" opacity=".55"/></svg>
+        SOSNA
+      </a>
+      <nav aria-label="Główna">
+        <ul class="nav-links">
+          <li><a href="#terapie">Terapie</a></li>
+          <li><a href="#jak">Jak pracujemy</a></li>
+          <li><a href="#grafik">Pilates</a></li>
+          <li><a href="#zespol">Zespół</a></li>
+          <li><a href="#cennik">Cennik</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-secondary btn-sm" href="#zapis">Zapisz się</a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Otwórz menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <ul>
+        <li><a href="#terapie">Terapie</a></li>
+        <li><a href="#jak">Jak pracujemy</a></li>
+        <li><a href="#grafik">Pilates</a></li>
+        <li><a href="#zespol">Zespół</a></li>
+        <li><a href="#cennik">Cennik</a></li>
+      </ul>
+      <a class="btn btn-secondary" href="#zapis">Zapisz się na wizytę</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Fizjoterapia i pilates kliniczny · Gdynia Orłowo</p>
+          <h1 class="display">Spokojny ruch. <em class="serif-i">Trwała</em> zmiana.</h1>
+        </div>
+        <div class="hero-side">
+          <p class="lead">Kameralna pracownia pięć minut od klifu. Szukamy przyczyny bólu, uczymy ciało nowych nawyków i prowadzimy Cię aż do samodzielności.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#zapis">Umów konsultację</a>
+            <a class="btn btn-outline-stone" href="#terapie">Z czym pomagamy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-art" role="img" aria-label="Ilustracja: sosny na klifie w Orłowie nad Zatoką Gdańską">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+      <rect class="il-sky" width="1440" height="520"/>
+      <circle class="il-sun" cx="1080" cy="150" r="74"/>
+      <path class="il-far" d="M1120 292 C1210 262 1330 252 1440 256 L1440 296 Z"/>
+      <rect class="il-sea" y="290" width="1440" height="230"/>
+      <rect class="il-sea-line" x="620" y="318" width="220" height="3" rx="1.5"/>
+      <rect class="il-sea-line" x="980" y="336" width="320" height="3" rx="1.5"/>
+      <rect class="il-sea-line" x="700" y="362" width="160" height="3" rx="1.5"/>
+      <rect class="il-sea-line" x="1120" y="384" width="200" height="3" rx="1.5"/>
+      <rect class="il-sea-line" x="560" y="404" width="260" height="3" rx="1.5"/>
+      <rect class="il-sea-line" x="900" y="430" width="180" height="3" rx="1.5"/>
+      <path class="il-sand" d="M300 520 C620 470 980 486 1440 452 L1440 520 Z"/>
+      <path class="il-cliff" d="M0 214 C110 204 210 222 300 240 C340 248 370 262 392 280 L520 520 L0 520 Z"/>
+      <path class="il-cliff-shade" d="M300 240 C340 248 370 262 392 280 L520 520 L410 520 C390 430 350 330 300 240 Z"/>
+      <g>
+        <path class="il-trunk" stroke-width="7" d="M150 214 C152 160 166 110 196 64"/>
+        <path class="il-trunk" stroke-width="4" d="M176 120 C200 104 222 98 246 98"/>
+        <ellipse class="il-crown" cx="210" cy="56" rx="72" ry="24"/>
+        <ellipse class="il-crown-2" cx="250" cy="92" rx="44" ry="15"/>
+        <ellipse class="il-crown" cx="168" cy="76" rx="40" ry="14"/>
+      </g>
+      <g>
+        <path class="il-trunk" stroke-width="6" d="M262 232 C268 190 290 152 330 120"/>
+        <ellipse class="il-crown-2" cx="340" cy="112" rx="62" ry="20"/>
+        <ellipse class="il-crown" cx="304" cy="132" rx="34" ry="12"/>
+      </g>
+      <g>
+        <path class="il-trunk" stroke-width="5" d="M60 210 C58 176 62 146 74 118"/>
+        <ellipse class="il-crown" cx="78" cy="108" rx="48" ry="17"/>
+        <ellipse class="il-crown-2" cx="42" cy="130" rx="28" ry="10"/>
+      </g>
+      <path class="il-grass" d="M20 232 q4 -16 2 -26 M34 230 q6 -14 10 -22 M108 226 q2 -18 -4 -28 M120 228 q6 -12 12 -18 M222 236 q-2 -16 4 -26 M236 238 q6 -10 14 -16"/>
+    </svg>
+    <span class="tag">Gdynia · ul. Klifowa 12</span>
+  </div>
+
+  <section class="stats" aria-label="Jak wygląda wizyta">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-badge"><div>60<small>minut</small></div></div>
+          <p>Tyle trwa każda wizyta. Bez skracania i bez trzech pacjentów naraz.</p>
+        </div>
+        <div class="stat">
+          <div class="stat-badge"><div>1:1<small>terapeuta</small></div></div>
+          <p>Przez całą terapię prowadzi Cię ta sama osoba.</p>
+        </div>
+        <div class="stat">
+          <div class="stat-badge"><div>6<small>osób w grupie</small></div></div>
+          <p>Maksymalna liczba miejsc na zajęciach pilatesu klinicznego.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="terapie" style="padding-top: 0">
+    <div class="wrap">
+      <div class="split-head">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Terapie</p>
+          <h2 class="h1">Z czym do nas <em class="serif-i">przychodzisz?</em></h2>
+        </div>
+        <p class="body-lg measure" style="color: var(--stone)">Nie potrzebujesz skierowania. Wybierz sytuację najbliższą Twojej, a pokażemy, jak zwykle wygląda plan.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Obszary terapii" id="tabs"></div>
+      <div class="tab-panel" id="tabPanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="jak">
+    <div class="wrap section">
+      <div class="split-head">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Jak pracujemy</p>
+          <h2 class="h1">Cztery etapy, jeden cel: samodzielność.</h2>
+        </div>
+        <p class="lead measure">Każdy etap kończy się czymś konkretnym: wynikiem pomiaru, planem na papierze albo ćwiczeniem, które umiesz wykonać sama lub sam.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>Konsultacja</h3><p>Wywiad, badanie funkcjonalne i pomiary: zakres ruchu w stopniach i ból w skali NRS.</p></li>
+        <li><span class="step-n">2</span><h3>Plan na piśmie</h3><p>Dostajesz plan terapii z liczbą wizyt i celami, które razem sprawdzimy.</p></li>
+        <li><span class="step-n">3</span><h3>Terapia i ćwiczenia</h3><p>Terapia manualna, praca z ruchem i krótki zestaw ćwiczeń do domu, nagrany na Twój telefon.</p></li>
+        <li><span class="step-n">4</span><h3>Wizyta kontrolna</h3><p>Powtarzamy pomiary z pierwszej wizyty i decydujemy: kończymy, czy przechodzisz na pilates.</p></li>
+      </ol>
+
+      <div class="nrs">
+        <div>
+          <p class="eyebrow" style="margin-bottom:12px">Skala NRS 0–10</p>
+          <h3 class="h2">Ból mierzymy, zamiast o nim tylko rozmawiać.</h3>
+        </div>
+        <div class="nrs-card">
+          <div class="nrs-top">
+            <span class="eyebrow">Przykładowa karta pacjenta</span>
+            <span class="ui" style="color: var(--on-band-mute)">Ból lędźwiowy, siedząca praca</span>
+          </div>
+          <div class="nrs-scale" id="nrs" aria-label="Skala bólu od 0 do 10. Konsultacja: 7. Wizyta kontrolna: 3."></div>
+          <div class="nrs-legend">
+            <span><i class="lb"></i>Konsultacja: 7/10</span>
+            <span><i class="la"></i>Kontrola po 5 wizytach: 3/10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="grafik">
+    <div class="wrap">
+      <div class="showcase">
+        <div>
+          <p class="eyebrow" style="margin-bottom:20px">Pilates kliniczny</p>
+          <h2 class="h1">Mała sala, sześć mat, <em class="serif-i">pełna uwaga.</em></h2>
+          <p class="body-sm measure" style="margin-top:20px; color: var(--stone)">Zajęcia prowadzą fizjoterapeutki, więc ćwiczenia dobieramy do Twojej historii, a nie do średniej grupy. Przed pierwszymi zajęciami robimy krótką rozmowę o zdrowiu.</p>
+          <div class="chips">
+            <span class="chip">55 minut</span>
+            <span class="chip">maty i piłki na miejscu</span>
+            <span class="chip">bez obuwia</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="caption" style="caption-side: bottom; padding: 12px 18px; text-align:left">Grafik na grudzień. Kropka pełna to zajęte miejsce.</caption>
+            <thead>
+              <tr><th scope="col">Dzień</th><th scope="col">Godz.</th><th scope="col">Zajęcia</th><th scope="col">Miejsca</th></tr>
+            </thead>
+            <tbody id="schedule"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zespol" style="padding-top: 0">
+    <div class="wrap">
+      <div class="split-head">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Zespół</p>
+          <h2 class="h1">Trzy osoby, które <em class="serif-i">znają Cię z imienia.</em></h2>
+        </div>
+        <p class="body-lg measure" style="color: var(--stone)">Pracownię założyła Ola Brzezińska w 2019 roku. Dziś pracujemy we trójkę i nie planujemy się rozrastać.</p>
+      </div>
+      <div class="people" id="people"></div>
+    </div>
+  </section>
+
+  <section class="ink-band">
+    <div class="wrap section">
+      <div class="ink-head">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Opinie pacjentów</p>
+          <h2 class="h1">W ich słowach.</h2>
+        </div>
+        <div class="carousel-ctrl">
+          <button class="icon-btn on-dark" id="revPrev" aria-label="Poprzednie opinie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="icon-btn on-dark" id="revNext" aria-label="Następne opinie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="reviews" id="reviews" tabindex="0" aria-label="Opinie pacjentów, przewijane poziomo"></div>
+    </div>
+  </section>
+
+  <section class="section" id="cennik">
+    <div class="wrap">
+      <div class="split-head">
+        <div class="section-head" style="margin-bottom:0">
+          <p class="eyebrow">Cennik</p>
+          <h2 class="h1">Proste ceny, bez abonamentu.</h2>
+        </div>
+        <p class="body-lg measure" style="color: var(--stone)">Płacisz za wizytę albo kupujesz pakiet. Pakiety są ważne cztery miesiące i można je przenieść na członka rodziny.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <p class="eyebrow">Na start</p>
+          <div>
+            <h3 class="title">Konsultacja</h3>
+            <p class="price" style="margin-top:12px">220<small>zł · 60 min</small></p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Wywiad i badanie funkcjonalne</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Pomiary zakresu ruchu i skala NRS</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Pisemny plan terapii</li>
+          </ul>
+          <a class="btn btn-outline-stone" href="#zapis" data-pick="Konsultacja">Wybierz konsultację</a>
+        </article>
+        <article class="tier featured">
+          <span class="badge">Najczęściej wybierany</span>
+          <div>
+            <h3 class="title">Pakiet 5 wizyt</h3>
+            <p class="price" style="margin-top:12px">900<small>zł · 180 zł za wizytę</small></p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Ta sama terapeutka lub terapeuta przez cały pakiet</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Nagrany zestaw ćwiczeń do domu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Wizyta kontrolna z powtórnymi pomiarami</li>
+          </ul>
+          <a class="btn btn-outline-stone" href="#zapis" data-pick="Pakiet terapii (5 wizyt)">Wybierz pakiet</a>
+        </article>
+        <article class="tier">
+          <p class="eyebrow">Ruch w grupie</p>
+          <div>
+            <h3 class="title">Karnet 8 zajęć</h3>
+            <p class="price" style="margin-top:12px">440<small>zł · 55 zł za zajęcia</small></p>
+          </div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Grupy do 6 osób</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Rozmowa o zdrowiu przed pierwszymi zajęciami</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Odrabianie do 24 h przed zajęciami</li>
+          </ul>
+          <a class="btn btn-outline-stone" href="#zapis" data-pick="Karnet pilatesu (8 zajęć)">Wybierz karnet</a>
+        </article>
+      </div>
+      <div class="pricing-note">
+        <span>Wystawiamy faktury VAT</span><span>Płatność kartą, BLIK lub przelewem</span><span>Odwołanie wizyty bezpłatnie do 24 h</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="section-head" style="margin-bottom:0; align-content:start">
+          <p class="eyebrow">Pytania</p>
+          <h2 class="h1">Zanim przyjdziesz.</h2>
+        </div>
+        <div class="faq" id="faq"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="zapis">
+    <div class="wrap section">
+      <div class="book-grid">
+        <div>
+          <p class="eyebrow" style="margin-bottom:20px">Zapisy</p>
+          <h2 class="h1">Zostaw numer, <em class="serif-i">oddzwonimy.</em></h2>
+          <p class="lead measure" style="margin-top:24px">Oddzwaniamy w ciągu jednego dnia roboczego i razem wybieramy termin. Na pierwszą wizytę weź wygodne ubranie i wyniki badań, jeśli je masz.</p>
+          <dl class="contact-lines">
+            <div><dt>Adres</dt><dd>ul. Klifowa 12, 81-519 Gdynia</dd></div>
+            <div><dt>Telefon</dt><dd>+48 500 000 000</dd></div>
+            <div><dt>Godziny</dt><dd>pon.–pt. 7:00–20:00, sob. 8:00–13:00</dd></div>
+          </dl>
+        </div>
+
+        <form class="form-card" id="bookForm" novalidate>
+          <div id="formFields" style="display:grid; gap:18px">
+            <div class="row-2">
+              <div class="field">
+                <label for="fName">Imię</label>
+                <input class="input" id="fName" name="name" autocomplete="given-name" placeholder="np. Marta" required>
+                <span class="err" id="eName" hidden>Wpisz imię, żebyśmy wiedzieli, jak się do Ciebie zwracać.</span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Telefon</label>
+                <input class="input" id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="500 000 000" required>
+                <span class="err" id="ePhone" hidden>Podaj numer z 9 cyframi, np. 500 000 000.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fType">Rodzaj wizyty</label>
+              <select class="input" id="fType" name="type">
+                <option>Konsultacja</option>
+                <option>Pakiet terapii (5 wizyt)</option>
+                <option>Karnet pilatesu (8 zajęć)</option>
+                <option>Nie wiem, doradźcie</option>
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>Kiedy Ci pasuje?</legend>
+              <div class="slots">
+                <label class="slot"><input type="radio" name="slot" id="sMorning" value="rano" checked><span>Rano 7–11</span></label>
+                <label class="slot"><input type="radio" name="slot" id="sMid" value="w południe"><span>11–15</span></label>
+                <label class="slot"><input type="radio" name="slot" id="sEve" value="po pracy"><span>Po pracy 15–20</span></label>
+                <label class="slot"><input type="radio" name="slot" id="sSat" value="w sobotę"><span>Sobota</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit">Poproś o telefon</button>
+            <p class="consent">Numer wykorzystamy tylko do umówienia wizyty.</p>
+          </div>
+          <div class="form-done" id="formDone" hidden>
+            <p class="eyebrow" style="color: var(--pine)">Zgłoszenie zapisane</p>
+            <h3 class="h2" id="doneTitle">Dziękujemy.</h3>
+            <p class="body-sm" id="doneText" style="color: var(--stone)"></p>
+            <p class="consent">To strona demonstracyjna, więc zgłoszenie nigdzie nie zostało wysłane.</p>
+            <button class="btn btn-outline-stone" type="button" id="formReset">Wypełnij jeszcze raz</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="#top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><ellipse cx="12" cy="6.5" rx="7" ry="3.6" fill="currentColor"/><ellipse cx="8" cy="10.5" rx="3.6" ry="1.8" fill="currentColor" opacity=".55"/></svg>
+          SOSNA
+        </a>
+        <p style="margin-top:20px; max-width:40ch">Raz w miesiącu: jedno ćwiczenie na kręgosłup i nowe terminy pilatesu.</p>
+        <form class="newsletter" id="newsForm" novalidate>
+          <label for="nEmail" class="visually-hidden" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)">Adres e-mail</label>
+          <input class="input" id="nEmail" type="email" placeholder="Twój e-mail" autocomplete="email">
+          <button class="btn btn-on-dark btn-sm" type="submit" style="min-height:48px">Zapisz</button>
+        </form>
+        <p class="newsletter-msg" id="newsMsg" aria-live="polite"></p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Pracownia</h4>
+          <ul><li><a href="#terapie">Terapie</a></li><li><a href="#grafik">Pilates</a></li><li><a href="#zespol">Zespół</a></li><li><a href="#cennik">Cennik</a></li></ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul><li>ul. Klifowa 12</li><li>81-519 Gdynia</li><li>+48 500 000 000</li><li>kontakt@sosna.example</li></ul>
+        </div>
+        <div>
+          <h4>Dojazd</h4>
+          <ul><li>SKM Gdynia Orłowo, 6 min pieszo</li><li>Parking dla pacjentów: 2 miejsca</li><li>Wejście bez schodów</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Sosna Pracownia Ruchu Aleksandra Brzezińska · NIP 000-000-00-00</span>
+      <span>Strona demonstracyjna. Firma, osoby i dane są fikcyjne.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Nawigacja
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var toggle = document.getElementById('menuToggle'), menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', function () {
+    var open = menu.hidden; menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+  });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); } });
+
+  // Zakładki terapii
+  var areas = [
+    { id: 'kregoslup', label: 'Ból kręgosłupa', title: 'Ból pleców, szyi i rwa kulszowa',
+      text: ['Najczęstszy powód pierwszej wizyty. Sprawdzamy, które ruchy wywołują ból, a które przynoszą ulgę, i od tego zaczynamy.', 'Łączymy terapię manualną z ćwiczeniami. Gdy ból spada poniżej 3 w skali NRS, zwykle proponujemy przejście na pilates.'],
+      facts: [['Typowy plan', '4–6 wizyt'], ['Co tydzień', '1 wizyta'], ['Potem', 'pilates kliniczny']] },
+    { id: 'uraz', label: 'Po urazie i operacji', title: 'Powrót do sprawności po urazie',
+      text: ['Skręcenia, złamania, rekonstrukcja więzadła ACL, endoprotezy. Pracujemy według zaleceń lekarza prowadzącego i Twojego celu: schody, bieganie, powrót do sportu.', 'Na pierwszą wizytę weź wypis ze szpitala i opis zabiegu.'],
+      facts: [['Typowy plan', '8–12 wizyt'], ['Co tydzień', '1–2 wizyty'], ['Kontrola', 'co 4 wizyty']] },
+    { id: 'ciaza', label: 'Ciąża i połóg', title: 'Fizjoterapia uroginekologiczna',
+      text: ['Ból miednicy w ciąży, rozejście mięśnia prostego brzucha, nietrzymanie moczu, powrót do ruchu po porodzie. Prowadzi Natalia Mróz.', 'Pierwsza wizyta po porodzie jest możliwa od 6. tygodnia, a po cesarskim cięciu po konsultacji z lekarzem.'],
+      facts: [['Typowy plan', '3–5 wizyt'], ['Gabinet', 'osobny, zamykany'], ['Potem', 'pilates dla mam']] },
+    { id: 'biuro', label: 'Praca przy biurku', title: 'Ciało, które siedzi 8 godzin dziennie',
+      text: ['Sztywny kark, ból między łopatkami, drętwiejące dłonie. Oglądamy zdjęcie Twojego stanowiska pracy i zmieniamy w nim jedną lub dwie rzeczy.', 'Dostajesz trzy ćwiczenia na pięć minut, do zrobienia przy biurku.'],
+      facts: [['Typowy plan', '2–4 wizyty'], ['Przynieś', 'zdjęcie biurka'], ['Dla firm', 'warsztaty w biurze']] },
+    { id: 'senior', label: 'Seniorzy', title: 'Równowaga i pewny krok',
+      text: ['Ćwiczenia równowagi, siły nóg i wstawania z krzesła. Mierzymy czas testu „wstań i idź” i powtarzamy go co miesiąc.', 'Wejście do pracowni jest bez schodów, a pod drzwiami są dwa miejsca parkingowe.'],
+      facts: [['Typowy plan', '6–8 wizyt'], ['Pomiar', 'test Timed Up and Go'], ['Grupa', 'czwartki 10:00']] }
+  ];
+  var tabs = document.getElementById('tabs'), panel = document.getElementById('tabPanel');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderPanel(a) {
+    panel.innerHTML =
+      '<div class="feature-card"><h3 class="title">' + esc(a.title) + '</h3>' + a.text.map(function (t) { return '<p class="body-sm" style="color:var(--stone)">' + esc(t) + '</p>'; }).join('') + '</div>' +
+      '<div class="feature-card panel-tone"><p class="eyebrow" style="margin-bottom:8px; color:var(--pine)">W skrócie</p><dl class="facts">' +
+      a.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') +
+      '</dl><a class="btn btn-secondary" href="#zapis" style="margin-top:20px; width:100%">Zapytaj o termin</a></div>';
+  }
+  areas.forEach(function (a, i) {
+    var b = document.createElement('button');
+    b.className = 'pill-tab'; b.type = 'button'; b.id = 'tab-' + a.id; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.textContent = a.label;
+    b.addEventListener('click', function () {
+      tabs.querySelectorAll('.pill-tab').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      b.setAttribute('aria-selected', 'true'); renderPanel(a);
+    });
+    tabs.appendChild(b);
+  });
+  renderPanel(areas[0]);
+
+  // Skala NRS – kolory od spokojnej sosny do wrzosu
+  var nrs = document.getElementById('nrs');
+  var tones = ['#c8dad2','#b9d0c7','#a9c5bb','#99b9ae','#93b5a9','#a8a8b6','#b3a3bd','#a691b2','#9d84a9','#8a6f98','#7b5e86'];
+  for (var n = 0; n <= 10; n++) {
+    var c = document.createElement('div');
+    c.className = 'nrs-cell' + (n === 7 ? ' mark-before' : '') + (n === 3 ? ' mark-after' : '');
+    c.style.background = tones[n]; c.style.color = n > 7 ? '#f2f5f4' : '#15201e';
+    c.textContent = n; nrs.appendChild(c);
+  }
+
+  // Grafik pilatesu
+  var schedule = [
+    ['Poniedziałek', '7:30', 'Pilates dla kręgosłupa', 4],
+    ['Poniedziałek', '18:30', 'Pilates dla kręgosłupa', 6],
+    ['Wtorek', '17:00', 'Pilates w ciąży', 3],
+    ['Środa', '19:00', 'Pilates ogólny', 5],
+    ['Czwartek', '10:00', 'Równowaga 60+', 2],
+    ['Sobota', '9:00', 'Pilates dla mam z dziećmi', 4]
+  ];
+  document.getElementById('schedule').innerHTML = schedule.map(function (r) {
+    var dots = ''; for (var i = 0; i < 6; i++) dots += '<i class="' + (i < r[3] ? '' : 'free') + '"></i>';
+    var label = r[3] >= 6 ? '<span class="full">brak miejsc</span>' : (6 - r[3]) + ' wolne';
+    return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><span class="seats" aria-hidden="true">' + dots + '</span>' + label + '</td></tr>';
+  }).join('');
+
+  // Zespół
+  var people = [
+    { m: 'OB', name: 'Ola Brzezińska', role: 'Fizjoterapeutka, właścicielka', tone: 'p-pine', bio: 'Terapia manualna i bóle kręgosłupa. Wcześniej sześć lat w szpitalnym oddziale rehabilitacji. Prowadzi poniedziałkowe grupy pilatesu.' },
+    { m: 'JL', name: 'Jakub Lis', role: 'Fizjoterapeuta, urazy sportowe', tone: 'p-dune', bio: 'Rehabilitacja po urazach kolana i barku, powroty do biegania. Sam biega półmaratony i wie, jak trudno odpuścić trening.' },
+    { m: 'NM', name: 'Natalia Mróz', role: 'Fizjoterapia uroginekologiczna, pilates', tone: 'p-heather', bio: 'Pracuje z kobietami w ciąży i po porodzie. Prowadzi pilates w ciąży i sobotnie zajęcia dla mam z dziećmi.' }
+  ];
+  var peopleEl = document.getElementById('people');
+  peopleEl.innerHTML = people.map(function (p, i) {
+    return '<article class="person"><div class="portrait ' + p.tone + '">' +
+      '<svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 380 C120 340 260 400 400 350 L400 500 L0 500Z" fill="currentColor" opacity=".12"/><path d="M0 430 C140 400 250 450 400 420 L400 500 L0 500Z" fill="currentColor" opacity=".12"/></svg>' +
+      '<span class="mono" aria-hidden="true">' + p.m + '</span>' +
+      '<button class="icon-btn" type="button" id="pbtn' + i + '" aria-expanded="false" aria-controls="pbio' + i + '" aria-label="Więcej o: ' + esc(p.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>' +
+      '</div><div><h3>' + esc(p.name) + '</h3><p class="role">' + esc(p.role) + '</p></div>' +
+      '<p class="bio" id="pbio' + i + '" hidden>' + esc(p.bio) + '</p></article>';
+  }).join('');
+  peopleEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.icon-btn'); if (!b) return;
+    var bio = document.getElementById(b.getAttribute('aria-controls'));
+    bio.hidden = !bio.hidden; b.setAttribute('aria-expanded', String(!bio.hidden));
+  });
+
+  // Opinie
+  var reviews = [
+    ['Po trzech miesiącach rwy kulszowej wreszcie przespałam całą noc. Ola wytłumaczyła mi, skąd ten ból, i to było pierwsze, co naprawdę pomogło.', 'Magdalena K.', 'pakiet terapii, ból lędźwiowy'],
+    ['Wróciłem do biegania pięć miesięcy po rekonstrukcji ACL. Kuba rozpisał każdy tydzień i trzymał mnie w ryzach, kiedy chciałem za szybko.', 'Tomasz W.', 'rehabilitacja po operacji kolana'],
+    ['Na zajęciach jest nas pięć i Natalia widzi każdą z nas. Po porodzie to pierwsze miejsce, gdzie poczułam, że ktoś wie, co robi.', 'Agnieszka P.', 'pilates dla mam'],
+    ['Przyniosłem zdjęcie biurka, wyszedłem z trzema ćwiczeniami i podstawką pod laptopa na liście zakupów. Kark przestał boleć po dwóch tygodniach.', 'Paweł S.', 'konsultacja, praca przy komputerze'],
+    ['Mama ma 78 lat i boi się upadków. Po dwóch miesiącach sama wchodzi po schodach do mieszkania. Wejście bez progów to dla nas ogromna sprawa.', 'Ewa D.', 'grupa Równowaga 60+']
+  ];
+  var revEl = document.getElementById('reviews');
+  revEl.innerHTML = reviews.map(function (r) {
+    return '<figure class="review" style="margin:0"><blockquote>„' + esc(r[0]) + '”</blockquote><footer><strong>' + esc(r[1]) + '</strong><span>' + esc(r[2]) + '</span></footer></figure>';
+  }).join('');
+  function step(dir) { var card = revEl.querySelector('.review'); var w = card ? card.getBoundingClientRect().width + 24 : 300; revEl.scrollBy({ left: dir * w, behavior: 'smooth' }); }
+  document.getElementById('revPrev').addEventListener('click', function () { step(-1); });
+  document.getElementById('revNext').addEventListener('click', function () { step(1); });
+
+  // FAQ
+  var faq = [
+    ['Czy potrzebuję skierowania?', 'Nie. Przyjmujemy prywatnie, bez skierowania. Jeśli masz wyniki badań (RTG, rezonans, USG), weź je na pierwszą wizytę.'],
+    ['Co zabrać na pierwszą wizytę?', 'Wygodne ubranie, w którym możesz się swobodnie ruszać, wyniki badań i listę leków, które przyjmujesz.'],
+    ['Czy mogę odliczyć wizyty od podatku albo dostać zwrot z ubezpieczenia?', 'Wystawiamy faktury i imienne rachunki. Wiele polis prywatnych zwraca koszty fizjoterapii, ale sprawdź warunki w swojej umowie.'],
+    ['Jak odwołać wizytę?', 'Zadzwoń lub napisz SMS najpóźniej 24 godziny przed wizytą. Wtedy odwołanie jest bezpłatne, a wizyta z pakietu nie przepada.'],
+    ['Nie wiem, czy wybrać terapię, czy pilates.', 'Zacznij od konsultacji. Po badaniu powiemy wprost, czy potrzebujesz terapii indywidualnej, czy możesz od razu dołączyć do grupy.']
+  ];
+  document.getElementById('faq').innerHTML = faq.map(function (q, i) {
+    return '<details id="faq' + i + '"><summary>' + esc(q[0]) + '<span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>' + esc(q[1]) + '</p></details>';
+  }).join('');
+
+  // Wybór pakietu z cennika ustawia pole formularza
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('fType').value = a.getAttribute('data-pick'); });
+  });
+
+  // Formularz zapisu (demonstracyjny – niczego nie wysyła)
+  var form = document.getElementById('bookForm');
+  var fName = document.getElementById('fName'), fPhone = document.getElementById('fPhone');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var okName = fName.value.trim().length > 1;
+    var digits = fPhone.value.replace(/\D/g, '');
+    var okPhone = digits.length === 9 || (digits.length === 11 && digits.indexOf('48') === 0);
+    fName.classList.toggle('invalid', !okName); document.getElementById('eName').hidden = okName;
+    fPhone.classList.toggle('invalid', !okPhone); document.getElementById('ePhone').hidden = okPhone;
+    if (!okName) { fName.focus(); return; }
+    if (!okPhone) { fPhone.focus(); return; }
+    var slot = form.querySelector('input[name="slot"]:checked').value;
+    document.getElementById('doneTitle').textContent = 'Dziękujemy, ' + fName.value.trim() + '.';
+    document.getElementById('doneText').textContent = 'Zadzwonimy pod numer ' + fPhone.value.trim() + ' w ciągu jednego dnia roboczego i zaproponujemy termin ' + slot + '. Rodzaj wizyty: ' + document.getElementById('fType').value.toLowerCase() + '.';
+    document.getElementById('formFields').hidden = true; document.getElementById('formDone').hidden = false;
+  });
+  [fName, fPhone].forEach(function (el) { el.addEventListener('input', function () { el.classList.remove('invalid'); }); });
+  document.getElementById('formReset').addEventListener('click', function () {
+    form.reset(); document.getElementById('formFields').hidden = false; document.getElementById('formDone').hidden = true; fName.focus();
+  });
+
+  // Newsletter (demonstracyjny)
+  document.getElementById('newsForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('nEmail').value.trim(), msg = document.getElementById('newsMsg');
+    msg.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Zapisano ' + v + ' (wersja demonstracyjna, nic nie zostało wysłane).' : 'Wpisz adres e-mail w formacie imie@domena.pl.';
+  });
+})();
+</script>
+</body>
+</html>
